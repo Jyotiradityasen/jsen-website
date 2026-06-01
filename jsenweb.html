@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jyotiraditya Sen — Embedded Software Engineer</title>
+<meta name="description" content="Jyotiraditya Sen — Electrical & Computer Engineering student at UMass Amherst focused on embedded systems and low-level hardware." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0b0e;
+    --bg-elev: #111319;
+    --bg-card: #14161d;
+    --line: #23262f;
+    --line-soft: #1a1d24;
+    --text: #e7e9ee;
+    --text-dim: #9aa0ab;
+    --text-faint: #646a76;
+    --accent: #e0944a;
+    --accent-bright: #f2a85c;
+    --accent-deep: #b56d2c;
+    --accent-glow: rgba(224, 148, 74, 0.14);
+    --grid: rgba(224, 148, 74, 0.045);
+    --shadow: 0 24px 60px -28px rgba(0,0,0,0.85);
+  }
+  [data-theme="light"] {
+    --bg: #f4f1ea;
+    --bg-elev: #ffffff;
+    --bg-card: #fbf9f4;
+    --line: #ddd6c8;
+    --line-soft: #e7e2d6;
+    --text: #1c1a16;
+    --text-dim: #5c574d;
+    --text-faint: #918a7c;
+    --accent: #b66a22;
+    --accent-bright: #c9772a;
+    --accent-deep: #8f4f15;
+    --accent-glow: rgba(182, 106, 34, 0.10);
+    --grid: rgba(182, 106, 34, 0.05);
+    --shadow: 0 24px 60px -32px rgba(120, 90, 40, 0.35);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  /* Circuit-grid atmosphere */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 44px 44px;
+    z-index: 0;
+    pointer-events: none;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    top: -20%; right: -10%;
+    width: 60vw; height: 60vw;
+    background: radial-gradient(circle, var(--accent-glow), transparent 65%);
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(20px);
+  }
+
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 2; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav-inner {
+    max-width: 980px; margin: 0 auto; padding: 16px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 15px;
+    letter-spacing: -0.3px; color: var(--text); text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo .blink { color: var(--accent); animation: blink 1.3s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .nav-links { display: flex; align-items: center; gap: 26px; }
+  .nav-links a {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--text-dim);
+    text-decoration: none; letter-spacing: 0.2px; transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::before { content: "// "; color: var(--accent); opacity: 0; transition: opacity 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::before { opacity: 1; }
+  .theme-toggle {
+    background: transparent; border: 1px solid var(--line); color: var(--text-dim);
+    width: 36px; height: 36px; border-radius: 8px; cursor: pointer;
+    display: grid; place-items: center; transition: all 0.2s; font-size: 15px;
+  }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-mobile { display: none; }
+
+  /* ===== HERO ===== */
+  header { padding: 150px 0 90px; }
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--accent);
+    letter-spacing: 1px; margin-bottom: 22px;
+    opacity: 0; animation: rise 0.7s ease forwards 0.05s;
+  }
+  .hero h1 {
+    font-family: 'IBM Plex Mono', monospace; font-weight: 700;
+    font-size: clamp(2.6rem, 8vw, 4.6rem); line-height: 1.02;
+    letter-spacing: -2px; margin-bottom: 22px;
+    opacity: 0; animation: rise 0.7s ease forwards 0.15s;
+  }
+  .hero h1 .dot { color: var(--accent); }
+  .hero-sub {
+    font-size: clamp(1rem, 2.4vw, 1.2rem); color: var(--text-dim); max-width: 620px;
+    margin-bottom: 14px; font-weight: 300;
+    opacity: 0; animation: rise 0.7s ease forwards 0.28s;
+  }
+  .hero-sub b { color: var(--text); font-weight: 500; }
+  .hero-loc {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--text-faint);
+    margin-bottom: 34px; display: flex; align-items: center; gap: 8px;
+    opacity: 0; animation: rise 0.7s ease forwards 0.38s;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    opacity: 0; animation: rise 0.7s ease forwards 0.48s;
+  }
+  .btn {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; font-weight: 500;
+    text-decoration: none; padding: 12px 20px; border-radius: 9px;
+    display: inline-flex; align-items: center; gap: 9px; transition: all 0.22s;
+    border: 1px solid var(--line); color: var(--text);
+  }
+  .btn-primary {
+    background: var(--accent); color: #0a0b0e; border-color: var(--accent);
+  }
+  .btn-primary:hover { background: var(--accent-bright); border-color: var(--accent-bright); transform: translateY(-2px); box-shadow: 0 10px 26px -10px var(--accent); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .socials { display: flex; gap: 10px; }
+  .socials a, .socials button {
+    width: 44px; height: 44px; border-radius: 9px; border: 1px solid var(--line);
+    display: grid; place-items: center; color: var(--text-dim); transition: all 0.22s;
+    background: transparent; cursor: pointer; font: inherit;
+  }
+  .socials a:hover, .socials button:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .socials svg { width: 19px; height: 19px; }
+  .socials .copyable { position: relative; }
+  .socials .copyable.copied { border-color: var(--accent); color: var(--accent); }
+  .copy-toast {
+    position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px);
+    background: var(--accent); color: #0a0b0e; font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    font-weight: 600; padding: 4px 9px; border-radius: 6px; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+  }
+  .socials .copyable.copied .copy-toast { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 64px 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 44px; }
+  .sec-num {
+    font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--accent);
+    font-weight: 600;
+  }
+  .sec-title {
+    font-family: 'IBM Plex Mono', monospace; font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 600; letter-spacing: -0.5px;
+  }
+  .sec-head .rule { flex: 1; height: 1px; background: var(--line); align-self: center; }
+
+  /* Education strip */
+  .edu {
+    border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 12px; padding: 22px 24px; background: var(--bg-card);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap;
+  }
+  .edu h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+  .edu p { color: var(--text-dim); font-size: 0.95rem; }
+  .edu .meta { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--accent); white-space: nowrap; text-align: right; }
+  .edu .gpa { color: var(--text); font-weight: 600; }
+
+  /* Experience / cards */
+  .card {
+    border: 1px solid var(--line); border-radius: 14px; background: var(--bg-card);
+    padding: 26px 28px; margin-bottom: 18px; transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform 0.3s ease;
+  }
+  .card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); transform: translateY(-3px); box-shadow: var(--shadow); }
+  .card:hover::before { transform: scaleY(1); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+  .card-role { font-size: 1.18rem; font-weight: 600; letter-spacing: -0.3px; }
+  .card-org { color: var(--accent); font-family: 'IBM Plex Mono', monospace; font-size: 0.92rem; }
+  .card-date { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--text-faint); white-space: nowrap; }
+  .card ul { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 9px; }
+  .card li { position: relative; padding-left: 22px; color: var(--text-dim); font-size: 0.94rem; font-weight: 300; }
+  .card li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; top: 1px; }
+  .card li b { color: var(--text); font-weight: 500; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--text-dim);
+    border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; background: var(--bg-elev);
+    transition: all 0.18s;
+  }
+  .card:hover .tag { border-color: var(--line-soft); }
+
+  /* Project filter */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .filter-btn {
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 6px 13px;
+    background: transparent; color: var(--text-dim); transition: all 0.18s;
+  }
+  .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+  .filter-btn.active { background: var(--accent); color: #0a0b0e; border-color: var(--accent); font-weight: 600; }
+  .project.hide { display: none; }
+
+  .proj-links { display: flex; gap: 10px; margin-top: 16px; }
+  .proj-links a {
+    font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--accent);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    border-bottom: 1px solid transparent; transition: border-color 0.2s; padding-bottom: 1px;
+  }
+  .proj-links a:hover { border-color: var(--accent); }
+
+  /* Skills */
+  .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .skill-block { border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; background: var(--bg-card); }
+  .skill-block h4 { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+  .skill-block .tags { margin-top: 0; }
+
+  /* Leadership compact */
+  .lead-row { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line-soft); flex-wrap: wrap; }
+  .lead-row:last-child { border-bottom: none; }
+  .lead-row .ld-role { font-weight: 600; }
+  .lead-row .ld-org { color: var(--accent); font-family: 'IBM Plex Mono', monospace; font-size: 0.88rem; }
+  .lead-row .ld-date { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--text-faint); margin-left: auto; }
+  .lead-row p { flex-basis: 100%; color: var(--text-dim); font-size: 0.92rem; font-weight: 300; margin-top: 6px; }
+
+  /* Contact */
+  .contact-box {
+    border: 1px solid var(--line); border-radius: 16px; padding: 48px 36px; text-align: center;
+    background: var(--bg-card); position: relative; overflow: hidden;
+  }
+  .contact-box::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 60%); pointer-events: none;
+  }
+  .contact-box h3 { font-family: 'IBM Plex Mono', monospace; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 600; margin-bottom: 12px; letter-spacing: -0.5px; }
+  .contact-box p { color: var(--text-dim); margin-bottom: 26px; font-weight: 300; }
+  .contact-box .btn { position: relative; z-index: 1; }
+
+  footer { padding: 40px 0 60px; text-align: center; }
+  footer p { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--text-faint); }
+
+  @media (max-width: 680px) {
+    .nav-links a:not(.theme-wrap) { display: none; }
+    .nav-mobile { display: flex; }
+    header { padding: 120px 0 60px; }
+    .edu .meta { text-align: left; }
+    .card-date { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="logo">jsen<span class="blink">_</span></a>
+    <div class="nav-links">
+      <a href="#projects">projects</a>
+      <a href="#experience">experience</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap hero">
+    <div class="hero-tag mono">$ whoami</div>
+    <h1>Jyotiraditya Sen<span class="dot">.</span></h1>
+    <p class="hero-sub">Embedded software engineer in the making — <b>Electrical &amp; Computer Engineering</b> @ UMass Amherst. I build at the metal: logic chips, microcontrollers, custom toolchains, and the firmware that ties them together.</p>
+    <div class="hero-loc mono">⌖ Amherst, Massachusetts · open to embedded internships</div>
+    <div class="hero-actions">
+      <a href="Jyotiraditya_Sen_Resume.pdf" download="Jyotiraditya_Sen_Resume.pdf" class="btn btn-primary">Resume ↓</a>
+      <a href="#projects" class="btn btn-ghost">View work →</a>
+      <div class="socials">
+        <button type="button" id="copyEmail" class="copyable" aria-label="Copy email" title="Copy email">
+          <span class="copy-toast" id="copyToast">Copied!</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+        </button>
+        <a href="https://github.com/Jyotiradityasen" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-1.7c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/jyotiraditya-sen-b0b545287/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <span class="sec-title">Education</span>
+        <span class="rule"></span>
+      </div>
+      <div class="edu">
+        <div>
+          <h3>B.S. Electrical &amp; Computer Engineering</h3>
+          <p>University of Massachusetts Amherst — concentration in embedded systems</p>
+        </div>
+        <div class="meta">
+          <div class="gpa">GPA 3.9</div>
+          <div>Expected May 2029</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <span class="sec-title">Projects</span>
+        <span class="rule"></span>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">all</button>
+        <button class="filter-btn" data-filter="embedded">embedded</button>
+        <button class="filter-btn" data-filter="c++">c++</button>
+        <button class="filter-btn" data-filter="python">python</button>
+        <button class="filter-btn" data-filter="hardware">hardware</button>
+      </div>
+
+      <div class="card project" data-tech="embedded c++ python hardware">
+        <div class="card-top">
+          <div>
+            <div class="card-role">8-Bit Breadboard Computer</div>
+            <div class="card-org">Personal project</div>
+          </div>
+          <div class="card-date">Feb 2026</div>
+        </div>
+        <ul>
+          <li>Built an <b>8-bit computer from discrete logic chips</b>, with RTOS-style task scheduling handling memory, math, and program execution.</li>
+          <li>Programmed control and memory chips in <b>C++ and C via PlatformIO</b>, then automated the build-and-flash process end to end with shell scripting and Python tooling.</li>
+          <li>Wrote a <b>custom assembler in Python</b> to convert assembly into machine code, loading it onto hardware through scripted shell workflows for fast, repeatable testing.</li>
+        </ul>
+        <div class="tags"><span class="tag">C++</span><span class="tag">C</span><span class="tag">Shell</span><span class="tag">RTOS</span><span class="tag">PlatformIO</span><span class="tag">Python</span></div>
+        <div class="proj-links"><a href="https://github.com/" target="_blank">↗ GitHub</a></div>
+      </div>
+
+      <div class="card project" data-tech="python">
+        <div class="card-top">
+          <div>
+            <div class="card-role">Roblox Catalog Automation Service</div>
+            <div class="card-org">Full-stack automation · $1,000+ MRR</div>
+          </div>
+          <div class="card-date">Jan 2023 – Jan 2024</div>
+        </div>
+        <ul>
+          <li>Developed backend infrastructure in <b>Python, Lua, and C</b> for asset scraping, image processing, API handling, and performance-critical image diffing — generating <b>$1,000+ monthly recurring revenue</b>.</li>
+          <li>Launched a subscription automation service on Shopify, programmatically republishing catalog assets as lower-priced listings to <b>55 paying subscribers</b>.</li>
+          <li>Implemented a <b>FastAPI Discord webhook</b> for optimized item pricing, processing 1,000–2,000 items per hour.</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Lua</span><span class="tag">C</span><span class="tag">FastAPI</span><span class="tag">Open Cloud API</span></div>
+        <div class="proj-links"><a href="https://avalanche.su/" target="_blank">↗ Website</a></div>
+      </div>
+
+      <div class="card project" data-tech="embedded c++ hardware">
+        <div class="card-top">
+          <div>
+            <div class="card-role">ESP32 Environmental Monitor</div>
+            <div class="card-org">Personal project · firmware + hardware bring-up</div>
+          </div>
+          <div class="card-date">Jan 2026</div>
+        </div>
+        <ul>
+          <li>Built a standalone monitor on an <b>ESP32</b>, interfacing a BME280 temperature/humidity/pressure sensor with a 128×64 SSD1306 OLED over a shared <b>I2C bus</b>.</li>
+          <li>Designed humidity-based control logic and configurable temperature alert thresholds in C++, with live OLED readouts driven by a <b>state machine</b>.</li>
+          <li>Debugged hardware bring-up by hand-soldering headers and breakout boards, isolating <b>I2C signal-integrity and chip-ID issues</b>.</li>
+        </ul>
+        <div class="tags"><span class="tag">C++</span><span class="tag">PlatformIO</span><span class="tag">I2C</span><span class="tag">BME280</span><span class="tag">SSD1306</span></div>
+        <div class="proj-links"><a href="https://github.com/" target="_blank">↗ GitHub</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <span class="sec-title">Experience</span>
+        <span class="rule"></span>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="card-role">Departmental Staff</div>
+            <div class="card-org">University of Massachusetts Amherst</div>
+          </div>
+          <div class="card-date">Sept 2025 – Present</div>
+        </div>
+        <ul>
+          <li>Maintain campus facilities across scheduled shifts, coordinating directly with departmental supervisors.</li>
+          <li>Handle department-wide <b>scheduling data in Excel for 200+ people</b>.</li>
+        </ul>
+        <div class="tags"><span class="tag">Excel</span><span class="tag">Coordination</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="card-role">Research Intern</div>
+            <div class="card-org">XLRT AI</div>
+          </div>
+          <div class="card-date">May 2024 – Aug 2024</div>
+        </div>
+        <ul>
+          <li>Streamlined <b>Scope 3 emissions data collection</b> using Python and Next.js, improving the team's ESG algorithm.</li>
+          <li>Gathered and validated sustainability data with <b>SQL on a Linux-based system</b>, contributing 10% of the project database.</li>
+          <li>Co-authored a whitepaper, incorporating colleague feedback and addressing reviewer comments via <b>Git/GitHub pull requests</b>.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Next.js</span><span class="tag">SQL</span><span class="tag">Linux</span><span class="tag">Git</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="card-role">Founder &amp; Solo Developer</div>
+            <div class="card-org">Roblox Catalog Automation Service · self-employed</div>
+          </div>
+          <div class="card-date">Jan 2023 – Jan 2024</div>
+        </div>
+        <ul>
+          <li>Built and ran a profitable automation business end to end — backend in <b>Python, Lua, and C</b> for asset scraping, image processing, and performance-critical image diffing — generating <b>$1,000+ monthly recurring revenue</b>.</li>
+          <li>Launched a Shopify subscription service that programmatically republished catalog assets as lower-priced listings to <b>55 paying subscribers</b>.</li>
+          <li>Shipped a <b>FastAPI Discord webhook</b> for optimized item pricing, processing 1,000–2,000 items per hour.</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Lua</span><span class="tag">C</span><span class="tag">FastAPI</span><span class="tag">Shopify</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <span class="sec-title">Skills</span>
+        <span class="rule"></span>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-block">
+          <h4>Languages</h4>
+          <div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">Java</span><span class="tag">Lua</span><span class="tag">MATLAB</span></div>
+        </div>
+        <div class="skill-block">
+          <h4>Embedded Systems</h4>
+          <div class="tags"><span class="tag">ESP32</span><span class="tag">I2C</span><span class="tag">Sensor interfacing</span><span class="tag">PlatformIO</span><span class="tag">Soldering</span><span class="tag">Breadboarding</span><span class="tag">HW debugging</span></div>
+        </div>
+        <div class="skill-block">
+          <h4>APIs &amp; Automation</h4>
+          <div class="tags"><span class="tag">REST APIs</span><span class="tag">Web scraping</span><span class="tag">Roblox Open Cloud</span><span class="tag">Shell scripting</span></div>
+        </div>
+        <div class="skill-block">
+          <h4>Tools</h4>
+          <div class="tags"><span class="tag">Git</span><span class="tag">Linux</span><span class="tag">MATLAB</span><span class="tag">Excel</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <span class="sec-title">Leadership</span>
+        <span class="rule"></span>
+      </div>
+      <div class="card" style="cursor:default">
+        <div class="lead-row">
+          <span class="ld-role">Volunteer Leader &amp; Coordinator</span>
+          <span class="ld-org">Rotary Club &amp; Goonj Foundation</span>
+          <span class="ld-date">May 2018 – Dec 2023</span>
+          <p>Led a student group delivering medical supplies during the COVID-19 response and organized fundraising for Cyclone Amphan relief. Coordinated 20+ charity runs collecting 100+ kg of clothing for underserved communities.</p>
+        </div>
+        <div class="lead-row">
+          <span class="ld-role">Head of Delegation</span>
+          <span class="ld-org">La Martiniere for Boys — Model UN</span>
+          <span class="ld-date">Jan 2022 – Feb 2023</span>
+          <p>Led the school delegation across inter-school MUN conferences, coordinating committee assignments and position papers for 12+ delegates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <span class="sec-title">Contact</span>
+        <span class="rule"></span>
+      </div>
+      <div class="contact-box">
+        <h3>Let's build something low-level.</h3>
+        <p>Open to embedded software engineering internships. The fastest way to reach me is email.</p>
+        <button type="button" id="copyEmailContact" class="btn btn-primary">jyotiradityasen6@gmail.com</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Jyotiraditya Sen · built from scratch, like the rest of my projects</p>
+  </div>
+</footer>
+
+<script>
+  // Theme toggle
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+  });
+
+  // Project filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projects = document.querySelectorAll('.project');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      projects.forEach(p => {
+        const show = f === 'all' || p.dataset.tech.includes(f);
+        p.classList.toggle('hide', !show);
+      });
+    });
+  });
+
+  // Copy email to clipboard with feedback
+  const EMAIL = 'jyotiradityasen6@gmail.com';
+  function copyEmail(triggerEl, toastEl, originalLabel) {
+    const done = () => {
+      triggerEl.classList.add('copied');
+      if (toastEl) toastEl.textContent = 'Copied!';
+      if (originalLabel !== undefined) triggerEl.textContent = '✓ Copied to clipboard';
+      setTimeout(() => {
+        triggerEl.classList.remove('copied');
+        if (toastEl) toastEl.textContent = 'Copied!';
+        if (originalLabel !== undefined) triggerEl.textContent = originalLabel;
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(EMAIL).then(done).catch(() => fallbackCopy(EMAIL, done));
+    } else {
+      fallbackCopy(EMAIL, done);
+    }
+  }
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); cb();
+  }
+
+  const mailBtn = document.getElementById('copyEmail');
+  const mailToast = document.getElementById('copyToast');
+  if (mailBtn) mailBtn.addEventListener('click', () => copyEmail(mailBtn, mailToast));
+
+  // Contact-section button also copies instead of opening a mail client
+  const contactBtn = document.getElementById('copyEmailContact');
+  if (contactBtn) {
+    const orig = contactBtn.textContent;
+    contactBtn.addEventListener('click', () => copyEmail(contactBtn, null, orig));
+  }
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.card, .edu, .skill-block').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(22px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease, border-color 0.25s, box-shadow 0.25s';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
